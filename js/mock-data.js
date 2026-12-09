@@ -16,6 +16,7 @@ const CATEGORIAS = {
   medioAmb:    { label: 'Medio Ambiente',  color: '#84cc16' },
   genero:       { label: 'Género',          color: '#e879f9' },
   curiosidades: { label: 'Curiosidades',    color: '#f97316' },
+  curiosidadesRock: { label: 'Curiosidades e Historias del Rock', color: '#ef4444' },
 };
 
 // Mapeo: temaPrincipal del backend → ID de categoría del sitio
@@ -25,6 +26,7 @@ const TOPIC_MAP = {
   'actualidad-front-dos': 'actualidad',
   'ecofin':               'actualidad',
   'curiosidades':         'curiosidades',
+  'curiosidades-rock':    'curiosidadesRock',
   'cultura':              'cultura',
   'deporte':              'deporte',
   'streaming':            'streaming',

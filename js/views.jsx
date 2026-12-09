@@ -239,7 +239,6 @@ function HomeView({ onSelectArticle }) {
       {/* ── BANNERS 2 ── */}
       {(() => {
         const banners2 = [
-          { src: 'imagenes/pizzerialucita.png', href: 'https://www.instagram.com/lucita_pizzeria/' },
           { type: 'component', component: <XenonaFlyer />, href: 'https://www.instagram.com/xenona.jonte' },
           { src: 'imagenes/chuna.jpg',           href: 'https://www.instagram.com/chuna.lopedevega/' },
           { src: 'imagenes/llevatumascota.jpeg', href: null },
@@ -276,6 +275,64 @@ function HomeView({ onSelectArticle }) {
           })()}
         </div>
       </section>
+
+      {/* ── CURIOSIDADES E HISTORIAS DEL ROCK ── */}
+      {(() => {
+        const rockNoticia = [...NOTICIAS].sort(byDateDesc).find(n => n.temaPrincipal === 'curiosidades-rock');
+        if (!rockNoticia) return null;
+        return (
+          <section style={{ maxWidth: 1360, margin: '0 auto 48px', padding: '0 20px' }}>
+            <SectionHeader title="Curiosidades e Historias del Rock" color={CATEGORIAS.curiosidadesRock.color} />
+            <div
+              onClick={() => onSelectArticle(rockNoticia)}
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 14,
+                overflow: 'hidden',
+                cursor: 'pointer',
+                transition: 'border-color 0.2s, transform 0.2s, box-shadow 0.2s',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = CATEGORIAS.curiosidadesRock.color + '88';
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.3)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = 'var(--border)';
+                e.currentTarget.style.transform = 'none';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
+            >
+              <div className="tab-inner-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 400px) 1fr', gap: 0 }}>
+                <div style={{ overflow: 'hidden', aspectRatio: '16/10', background: 'var(--surface-2)' }}>
+                  <img
+                    src={rockNoticia.imagen}
+                    alt={rockNoticia.titulo}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    onError={e => { e.target.style.display = 'none'; }}
+                  />
+                </div>
+                <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div>
+                    <CategoryBadge categoria={rockNoticia.categoria} small />
+                  </div>
+                  <h3 style={{ fontSize: 'clamp(18px, 2vw, 24px)', fontWeight: 800, lineHeight: 1.3, color: 'var(--text)', fontFamily: 'Space Grotesk, sans-serif', margin: 0 }}>
+                    {rockNoticia.titulo}
+                  </h3>
+                  <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.65, flex: 1, margin: 0, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                    {rockNoticia.subtitulo}
+                  </p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                    <ReadBtn />
+                    <span style={{ fontSize: 12, color: 'var(--text-3)' }}>{rockNoticia.autor} · {rockNoticia.fecha}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ── EQUIPO ── */}
       <TeamSection />
